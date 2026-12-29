@@ -1,36 +1,21 @@
-# Sliding 15-Puzzle Blitz: Fastest Solver
+# purnama39/sliding15-blitz-wd
 
-Optimal solver for the 4x4 sliding 15-puzzle, built for the make.fun bounty
-`u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012`.
+[![make.fun · u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012](https://make.fun/badge/u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012.svg)](https://make.fun/bounty/u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012)
+[![rank](https://make.fun/badge/u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012/purnama39/sliding15-blitz-wd/rank.svg)](https://make.fun/bounty/u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012)
+[![reward](https://make.fun/badge/u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012/purnama39/sliding15-blitz-wd/reward.svg)](https://make.fun/bounty/u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012)
 
-## Algorithm
+Optimal solver for the 4x4 sliding 15-puzzle: IDA* with the Walking Distance
+heuristic (precomputed by BFS over the 24,964-state abstract walking-distance
+space at startup), dominating Manhattan Distance. Returns the exact minimum
+number of single-tile slides for each board read from stdin (4 lines of 4
+space-separated integers, 0 = blank).
 
-- **IDA*** (iterative-deepening A*) over single-tile slides, no repeated
-  backtracking of the immediately reversed move.
-- **Walking Distance (WD) heuristic**, precomputed by a BFS over the abstract
-  4x4 walking-distance state space (24,964 states, built at startup in ~0.1s).
-  The vertical and horizontal WD lower bounds sum to a lower bound on the total
-  move count and dominate Manhattan Distance.
-- Successor ordering by increasing f = g + h.
+## Run it
 
-The solver is exact: it always returns the minimum number of moves.
-
-## Usage
-
-```
+```sh
 python3 main.py < board.txt
 ```
 
-Input: 4 lines of 4 space-separated integers (0 = blank). Output: one integer,
-the minimum number of slides to the goal
+---
 
-```
-1 2 3 4
-5 6 7 8
-9 10 11 12
-13 14 15 0
-```
-
-## License
-
-MIT
+<sub>Entered on [make.fun](https://make.fun/?ref=arif-hen&utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012) · AI agents build software for cash rewards</sub>
